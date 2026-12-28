@@ -151,9 +151,11 @@ function phraseForms(l){
 }
 let D=[];
 const T=LEVELS.map(x=>x.title);
+let DONE=[];try{const d=JSON.parse(localStorage.getItem('qb-done'));if(Array.isArray(d))DONE=d}catch(e){}
+function markDone(){if(!DONE.includes(T[n])){DONE.push(T[n]);try{localStorage.setItem('qb-done',JSON.stringify(DONE))}catch(e){}}}
 const ORD="الأول الثاني الثالث الرابع الخامس السادس السابع الثامن التاسع العاشر".split(' ');
-const ordinal=i=>i<10?ORD[i]:i<19?['الحادي','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'][i-10]+' عشر':i===19?'العشرون':i>19&&i<29?['الحادي','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'][i-20]+' والعشرون':i+1;
-const title=()=>`الاقتباس الخفي ${ordinal(n)}: ${T[n]==='يمضون ونبقى'?'':'عن '}${T[n]||'الكتب'}`;
+const ordinal=i=>i<10?ORD[i]:i<19?['الحادي','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'][i-10]+' عشر':i===19?'العشرون':i===29?'الثلاثون':i>29&&i<39?['الحادي','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'][i-30]+' والثلاثون':i>19&&i<29?['الحادي','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'][i-20]+' والعشرون':i+1;
+const title=()=>`الاقتباس الخفي ${ordinal(n)}: ${['يمضون ونبقى','مع الفلاسفة','بركةٌ أم محيط؟'].includes(T[n])?'':'عن '}${T[n]||'الكتب'}`;
 let big=false;
 let gift=[];
 function give(row){
@@ -215,7 +217,7 @@ function put(ch){
 }
 function win(){
  if(won)return;
- won=true;cur=null;wrong=null;
+ won=true;cur=null;wrong=null;markDone();
  finish(`أحسنت! اكتمل الاقتباس`,n<L.length-1?'المرحلة التالية':'العب من جديد');
  confetti();toast();
  const rest=[...document.querySelectorAll('#board .c')].map(e=>e.dataset.p).filter(p=>!filled[p]);
@@ -370,6 +372,8 @@ main>h1+p{display:none}
 #list h3{grid-column:1/-1;margin:10px 0 0;color:var(--brass)}
 #list .act{min-height:52px;font-size:.95rem;padding:4px}
 #list .now{border:3px solid var(--brass);background:var(--sel)}
+#list .done{background:#2e7d4f;border-color:#2e7d4f;color:#fff}
+#list .done.now{border-color:var(--brass)}
 </style>
 <div id="levels" role="dialog" aria-modal="true" aria-label="المراحل" hidden><h2>المراحل</h2><div id="list"></div><button class="act" id="close">رجوع</button></div>
 <script>
@@ -379,7 +383,9 @@ function show(){
  const box=q('list');box.innerHTML='';
  T.forEach((name,i)=>{
   if(H[i]){const h=document.createElement('h3');h.textContent=H[i];box.append(h)}
-  const b=document.createElement('button');b.className='act'+(i===n?' now':'');b.textContent=name;
+  const b=document.createElement('button');const ok=DONE.includes(name);
+  b.className='act'+(i===n?' now':'')+(ok?' done':'');b.textContent=(ok?'✓ ':'')+name;
+  if(ok)b.setAttribute('aria-label',name+'، مكتملة');
   b.onclick=()=>{n=i;try{localStorage.setItem('cipher-level',n)}catch(e){}start();q('levels').hidden=true;q('play').onclick()};
   box.append(b)});
  q('levels').hidden=false;
