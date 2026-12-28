@@ -99,7 +99,7 @@ main{padding-left:34px}
 </head>
 <body>
 <main>
-<h1>قبسات</h1>
+<h1>قبسات: من بطون الكتب</h1>
 <p id="lvl"></p>
 <p id="lives" aria-live="polite"></p>
 <div id="board"></div>
@@ -489,7 +489,7 @@ function put(ch){
   oops();
   return}
  filled[cur.p]=true;fresh=cur.p.split('-')[0];gift=give(fresh);
- const all=[...document.querySelectorAll('.c')],i=all.findIndex(e=>e.dataset.p===cur.p);
+ const all=[...document.querySelectorAll('#board .c')],i=all.findIndex(e=>e.dataset.p===cur.p);
  const nx=cur.p.startsWith('s-')?null:all.slice(i+1).concat(all.slice(0,i)).find(e=>!e.dataset.p.startsWith('s-')&&!filled[e.dataset.p]);
  if(nx)cur={k:+nx.dataset.k,p:nx.dataset.p};
  const moved=nx&&cur.p.split('-')[0]!==fresh;
@@ -502,7 +502,7 @@ function win(){
  won=true;cur=null;wrong=null;
  finish(`أحسنت! اكتمل الاقتباس`,n<L.length-1?'المرحلة التالية':'العب من جديد');
  confetti();toast();
- const rest=[...document.querySelectorAll('.c')].map(e=>e.dataset.p).filter(p=>!filled[p]);
+ const rest=[...document.querySelectorAll('#board .c')].map(e=>e.dataset.p).filter(p=>!filled[p]);
  const step=Math.min(150,2000/(rest.length||1));
  rest.forEach((p,i)=>timers.push(setTimeout(()=>{filled[p]=true;pop=p;fresh=p.split('-')[0];draw()},i*step)));
  timers.push(setTimeout(()=>{pop=null;draw()},rest.length*step+200));
@@ -695,7 +695,7 @@ q('hint').addEventListener('click',()=>{if(cur&&!filled[cur.p]&&lives&&!won)hint
 const base=showEnd;
 showEnd=function(){
  base();
- const miss=5-lives,par=document.querySelectorAll('.c').length*6;
+ const miss=5-lives,par=document.querySelectorAll('#board .c').length*6;
  const penalty=miss*.5+hints*.5+(sec>par*2?1:sec>par?.5:0);
  const stars=Math.max(1,Math.floor(5-penalty));
  const t=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
