@@ -111,7 +111,7 @@ main{padding-left:34px}
 <div id="welcome">
 <div></div>
 <div><div class="name">قبسات</div><p>من بطون الكتب</p>
-<button class="act" id="play">ابدأ</button> <button class="act" id="restart" hidden>من البداية</button><br><button class="act" id="how2">؟ كيفية اللعب</button><br><button class="act" id="pick">اختر المرحلة</button></div>
+<button class="act" id="play">ابدأ</button><br><button class="act" id="how2">؟ كيفية اللعب</button><br><button class="act" id="pick">اختر المرحلة</button></div>
 <p>إعداد: عدنان جراخ</p>
 </div>
 <div id="lost" role="alertdialog" aria-modal="true" aria-labelledby="lt" hidden><div><h2 id="lt">انتهت المحاولات 💔</h2><p>لم تكمل هذه المرحلة. حاول مرة أخرى.</p><button class="act" id="retry">أعد المرحلة</button></div></div>
@@ -152,10 +152,10 @@ function phraseForms(l){
 let D=[];
 const T=LEVELS.map(x=>x.title);
 let DONE=[];try{const d=JSON.parse(localStorage.getItem('qb-done'));if(Array.isArray(d))DONE=d}catch(e){}
+n=Math.max(0,T.findIndex(t=>!DONE.includes(t)));
 function markDone(){if(!DONE.includes(T[n])){DONE.push(T[n]);try{localStorage.setItem('qb-done',JSON.stringify(DONE))}catch(e){}}}
 const ORD="الأول الثاني الثالث الرابع الخامس السادس السابع الثامن التاسع العاشر".split(' ');
-const ordinal=i=>i<10?ORD[i]:i<19?['الحادي','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'][i-10]+' عشر':i===19?'العشرون':i===29?'الثلاثون':i>29&&i<39?['الحادي','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'][i-30]+' والثلاثون':i>19&&i<29?['الحادي','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'][i-20]+' والعشرون':i+1;
-const title=()=>`الاقتباس الخفي ${ordinal(n)}: ${['يمضون ونبقى','مع الفلاسفة','هل للألعاب أن تقتل؟','بركةٌ أم محيط؟'].includes(T[n])?'':'عن '}${T[n]||'الكتب'}`;
+const title=()=>`الاقتباس الخفي: ${T[n]||'الكتب'}`;
 let big=false;
 let gift=[];
 function give(row){
@@ -263,12 +263,10 @@ AB.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclic
 document.onkeydown=e=>{const c=e.key.replace(/[أإآ]/,'ا');if(AB.includes(c))put(c)};
 $('hint').onclick=()=>{if(cur)put(sol[cur.k]);else $('msg').textContent='اختر خانة أولًا'};
 $('next').onclick=()=>{if(lives)n=(n+1)%L.length;try{localStorage.setItem('cipher-level',n)}catch(e){}start()};
-if(n>0){$('play').textContent='تابع من المرحلة '+(n+1);$('restart').hidden=false}
 $('retry').onclick=start;
 $('how').onclick=$('how2').onclick=()=>{$('help').hidden=false};
 $('ok').onclick=()=>{$('help').hidden=true};
 $('play').onclick=()=>{$('welcome').hidden=true};
-$('restart').onclick=()=>{n=0;try{localStorage.setItem('cipher-level',0)}catch(e){}start();$('welcome').hidden=true};
 start();
 </script>
 <style>
